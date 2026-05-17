@@ -1,356 +1,152 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>TimeMate AI</title>
-  <meta name="theme-color" content="#38bdf8" />
-  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --bg:#f8fafc;
-      --card:#ffffff;
-      --text:#0f172a;
-      --muted:#64748b;
-      --primary:#38bdf8;
-      --purple:#a78bfa;
-      --orange:#fb923c;
-      --green:#34d399;
-      --danger:#fb7185;
-      --border:#e2e8f0;
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      background:linear-gradient(135deg,#f8fafc,#eef6ff);
-      color:var(--text);
-      min-height:100vh;
-      padding:16px;
-    }
-    .app{max-width:480px;margin:auto}
-    .header{text-align:center;padding:22px 10px}
-    .logo{
-      width:86px;height:86px;border-radius:50%;margin:auto;
-      background:linear-gradient(135deg,var(--primary),var(--purple));
-      display:flex;align-items:center;justify-content:center;
-      font-size:36px;color:white;font-weight:800;
-      box-shadow:0 12px 30px rgba(56,189,248,.35);
-    }
-    h1{margin:12px 0 4px;font-size:28px}
-    .subtitle{color:var(--muted);font-size:14px}
-    .card{
-      background:var(--card);border:1px solid var(--border);
-      border-radius:24px;padding:16px;
-      box-shadow:0 10px 28px rgba(15,23,42,.08);
-      margin-bottom:14px;
-    }
-    label{display:block;margin-bottom:6px;font-weight:700;font-size:14px}
-    input,textarea,select{
-      width:100%;padding:13px 14px;border:1px solid var(--border);
-      border-radius:16px;font-size:15px;outline:none;background:#f8fafc;margin-bottom:12px;
-    }
-    textarea{resize:none;min-height:80px}
-    input:focus,textarea:focus,select:focus{
-      border-color:var(--primary);
-      box-shadow:0 0 0 3px rgba(56,189,248,.18);
-    }
-    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    button{
-      width:100%;border:0;border-radius:18px;padding:14px;font-size:15px;
-      font-weight:800;cursor:pointer;color:white;
-      background:linear-gradient(135deg,var(--primary),var(--purple));
-      box-shadow:0 8px 20px rgba(56,189,248,.28);
-    }
-    button.secondary{background:#0f172a}
-    button.danger{background:linear-gradient(135deg,#fb7185,#f97316)}
-    .task{
-      display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);
-      background:#ffffff;padding:13px;border-radius:18px;margin-top:10px;
-    }
-    .dot{
-      min-width:42px;height:42px;border-radius:15px;
-      background:linear-gradient(135deg,var(--orange),var(--green));
-      display:flex;align-items:center;justify-content:center;color:white;font-weight:900;
-    }
-    .task-content{flex:1}
-    .task-title{font-weight:800;margin-bottom:4px}
-    .task-note{color:var(--muted);font-size:13px;margin-bottom:6px;line-height:1.5}
-    .task-time{font-size:13px;font-weight:700;color:#0284c7}
-    .empty{text-align:center;color:var(--muted);padding:22px 8px}
-    .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-    .small-btn{padding:10px;font-size:13px;border-radius:14px;box-shadow:none}
-    .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
-    .tab{background:#e0f2fe;color:#0369a1;box-shadow:none;padding:11px;border-radius:15px}
-    .tab.active{background:#0f172a;color:white}
-    .hidden{display:none}
-    .ad-box{
-      border:2px dashed #cbd5e1;background:#f8fafc;border-radius:18px;
-      padding:16px;text-align:center;color:#64748b;font-size:13px;
-    }
-    .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .stat{background:#f8fafc;border:1px solid var(--border);border-radius:18px;padding:14px;text-align:center}
-    .stat strong{display:block;font-size:24px}
-    .stat span{color:var(--muted);font-size:13px}
+    :root{--bg:#f8fafc;--card:#fff;--text:#1e293b;--muted:#64748b;--primary:#6366f1;--purple:#a78bfa;--green:#34d399;--red:#ef4444;--orange:#fb923c;--sky:#38bdf8}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    html,body{min-height:100%;font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+    button,input,select{font-family:inherit}
+    button{cursor:pointer;border:none;background:none}
+    .screen{display:none;animation:fadeUp .25s ease}.screen.active{display:block}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .card-shadow{box-shadow:0 2px 14px rgba(15,23,42,.07)}
+    .btn-primary{background:linear-gradient(135deg,var(--primary),var(--purple));color:#fff;font-weight:800;border-radius:16px;transition:.18s}
+    .btn-primary:active{transform:scale(.97)}
+    input[type=time],input[type=text],input[type=date],select{background:#f1f5f9;border:1.5px solid #e2e8f0;color:var(--text);border-radius:14px;padding:11px 14px;font-size:15px;outline:none;width:100%}
+    input:focus,select:focus{border-color:var(--primary);background:#fff}
+    #splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(135deg,#6366f1,#a78bfa,#f472b6);transition:opacity .4s ease}
+    #splash.hide{opacity:0;pointer-events:none}
+    .tab-active{color:var(--primary)!important;opacity:1!important}.tab-active .tab-dot{display:block}.tab-dot{display:none;width:4px;height:4px;border-radius:50%;background:var(--primary);margin:3px auto 0}
+    .cat-icon{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:23px}
+    .ad-banner{background:#f1f5f9;border:1.5px dashed #cbd5e1;border-radius:16px;padding:14px;text-align:center;color:#94a3b8;font-size:13px}
+    .cal-day{width:100%;aspect-ratio:1;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;cursor:pointer;transition:.15s}.cal-day:hover{background:#ede9fe}.cal-day.has-reminder{background:#ede9fe;color:var(--primary);font-weight:800}.cal-day.today{border:2px solid var(--primary)}.cal-day.selected{background:var(--primary);color:#fff}
+    .priority-high{border-left:4px solid var(--red)}.priority-medium{border-left:4px solid var(--orange)}.priority-low{border-left:4px solid var(--green)}
+    .toggle-track{width:46px;height:26px;border-radius:18px;background:#e2e8f0;position:relative;transition:.2s}.toggle-track.on{background:var(--primary)}.toggle-thumb{width:22px;height:22px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;transition:.2s;box-shadow:0 1px 5px rgba(0,0,0,.18)}.toggle-track.on .toggle-thumb{transform:translateX(20px)}
+    .bottom-sheet{animation:sheetUp .25s ease}@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+    .safe-bottom{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="header">
-      <div class="logo">⏰</div>
-      <h1>TimeMate AI</h1>
-      <div class="subtitle">تطبيق بسيط للتذكير وتنظيم الوقت للناس اللي كينساو بزاف</div>
+  <div id="splash">
+    <div class="flex flex-col items-center gap-3 text-center px-5">
+      <div class="w-20 h-20 rounded-3xl bg-white/20 backdrop-blur flex items-center justify-center shadow-xl"><i data-lucide="bell-ring" class="w-10 h-10 text-white"></i></div>
+      <h1 class="text-3xl font-extrabold text-white">TimeMate AI</h1>
+      <p class="text-sm text-white/75">Smart reminders for your day</p>
+      <div class="mt-4 w-8 h-8 border-2 border-white/60 border-t-transparent rounded-full animate-spin"></div>
+    </div>
+  </div>
+
+  <div id="app" class="w-full safe-bottom" style="display:none;min-height:100vh">
+    <section id="screen-home" class="screen active p-5 pt-8">
+      <div class="flex items-center justify-between mb-5">
+        <div><p class="text-sm text-slate-500">Good day 👋</p><h2 id="home-username" class="text-2xl font-extrabold" style="color:var(--primary)">Friend</h2></div>
+        <button onclick="showScreen('settings')" class="w-11 h-11 rounded-full bg-white card-shadow flex items-center justify-center"><i data-lucide="user" class="w-5 h-5" style="color:var(--primary)"></i></button>
+      </div>
+
+      <div class="flex gap-3 mb-4">
+        <div class="flex-1 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-3xl p-4 card-shadow"><p id="home-streak" class="text-2xl font-extrabold" style="color:var(--primary)">0</p><p class="text-xs mt-1 text-slate-500">Day streak</p></div>
+        <div class="flex-1 bg-gradient-to-br from-green-50 to-emerald-50 rounded-3xl p-4 card-shadow"><p id="home-completed" class="text-2xl font-extrabold" style="color:var(--green)">0</p><p class="text-xs mt-1 text-slate-500">Completed</p></div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 mb-4 card-shadow"><p class="text-xs mb-1 text-slate-500">Next reminder</p><p id="next-reminder-title" class="text-xl font-extrabold" style="color:var(--primary)">No reminders</p><p id="next-reminder-meta" class="text-sm mt-1" style="color:#94a3b8">Add your first reminder</p></div>
+      <button onclick="openAddForm()" class="btn-primary w-full py-4 text-base flex items-center justify-center gap-2 mb-4"><i data-lucide="plus" class="w-5 h-5"></i><span>Add reminder</span></button>
+      <p class="text-sm font-bold mb-3">Categories</p>
+      <div class="grid grid-cols-3 gap-2 mb-4" id="home-cats"></div>
+      <div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl p-4 mb-4 card-shadow border border-indigo-100"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center"><i data-lucide="play-circle" class="w-6 h-6" style="color:var(--primary)"></i></div><div class="flex-1"><p class="font-bold text-sm">Rewarded video</p><p class="text-xs mt-.5 text-slate-500">Watch an ad to unlock premium sounds</p></div><button onclick="watchRewardedAd()" class="px-3 py-2 rounded-xl text-xs font-extrabold text-white" style="background:var(--primary)">Watch</button></div></div>
+      <div class="ad-banner">📢 Banner Advertisement</div>
+    </section>
+
+    <section id="screen-reminders" class="screen p-5 pt-8">
+      <div class="flex items-center justify-between mb-4"><h2 class="text-xl font-extrabold">Reminders</h2><button onclick="openAddForm()" class="btn-primary px-4 py-2 text-sm flex items-center gap-1"><i data-lucide="plus" class="w-4 h-4"></i>Add</button></div>
+      <div class="relative mb-4"><i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2" style="color:#94a3b8"></i><input type="text" id="search-input" class="pl-10" placeholder="Search reminders..." oninput="renderReminders()"></div>
+      <div id="reminder-list" class="space-y-3"></div><p id="no-reminders" class="text-center py-10 text-slate-400">No reminders yet</p>
+    </section>
+
+    <div id="add-form-overlay" class="fixed inset-0 z-50 hidden" style="background:rgba(0,0,0,.35)">
+      <div class="bottom-sheet absolute bottom-0 left-0 right-0 bg-white rounded-t-[2rem] p-6 max-h-[86vh] overflow-y-auto">
+        <div class="w-10 h-1 bg-gray-200 rounded-full mx-auto mb-4"></div><h3 class="text-lg font-extrabold mb-4" style="color:var(--primary)">New Reminder</h3>
+        <form id="reminder-form" onsubmit="handleAddReminder(event)" class="space-y-3">
+          <div><label class="text-xs font-bold block mb-1" for="r-title">Title</label><input type="text" id="r-title" required maxlength="50" placeholder="Example: Call client"></div>
+          <div class="grid grid-cols-2 gap-3"><div><label class="text-xs font-bold block mb-1" for="r-date">Date</label><input type="date" id="r-date" required></div><div><label class="text-xs font-bold block mb-1" for="r-time">Time</label><input type="time" id="r-time" required></div></div>
+          <div><label class="text-xs font-bold block mb-1" for="r-cat">Category</label><select id="r-cat"><option value="work">💼 Work</option><option value="medicine">💊 Medicine</option><option value="bills">💰 Bills</option><option value="school">📚 School</option><option value="prayer">🕌 Prayer</option><option value="birthday">🎂 Birthday</option><option value="business">🤝 Business</option><option value="habits">⭐ Habits</option><option value="custom">📌 Custom</option></select></div>
+          <div class="grid grid-cols-2 gap-3"><div><label class="text-xs font-bold block mb-1" for="r-priority">Priority</label><select id="r-priority"><option value="low">🟢 Low</option><option value="medium">🟠 Medium</option><option value="high">🔴 High</option></select></div><div><label class="text-xs font-bold block mb-1" for="r-repeat">Repeat</label><select id="r-repeat"><option value="none">None</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div></div>
+          <div class="flex gap-2 pt-2"><button type="submit" class="btn-primary flex-1 py-3 text-sm">Save</button><button type="button" onclick="closeAddForm()" class="flex-1 py-3 text-sm rounded-2xl border border-gray-200 text-slate-500">Cancel</button></div>
+        </form>
+      </div>
     </div>
 
-    <div class="tabs">
-      <button class="tab active" onclick="showPage('home', this)">الرئيسية</button>
-      <button class="tab" onclick="showPage('add', this)">إضافة</button>
-      <button class="tab" onclick="showPage('settings', this)">الإعدادات</button>
-    </div>
-
-    <section id="homePage">
-      <div class="card">
-        <div class="stats">
-          <div class="stat">
-            <strong id="totalTasks">0</strong>
-            <span>مجموع التذكيرات</span>
-          </div>
-          <div class="stat">
-            <strong id="todayTasks">0</strong>
-            <span>تذكيرات اليوم</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3 style="margin-top:0">📌 التذكيرات</h3>
-        <div id="tasksList"></div>
-      </div>
-
-      <div class="card">
-        <div class="ad-box">
-          مكان الإعلان Banner Ad<br>
-          هنا غادي تركب Huawei Ads من بعد فـ Android Studio
-        </div>
-      </div>
+    <section id="screen-calendar" class="screen p-5 pt-8">
+      <div class="flex items-center justify-between mb-4"><button onclick="changeMonth(-1)" class="w-9 h-9 rounded-full bg-white card-shadow flex items-center justify-center"><i data-lucide="chevron-left" class="w-4 h-4"></i></button><h2 class="text-lg font-extrabold" id="cal-month-label"></h2><button onclick="changeMonth(1)" class="w-9 h-9 rounded-full bg-white card-shadow flex items-center justify-center"><i data-lucide="chevron-right" class="w-4 h-4"></i></button></div>
+      <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold mb-2 text-slate-400"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+      <div id="cal-grid" class="grid grid-cols-7 gap-1 mb-4"></div><div id="cal-day-reminders" class="space-y-2"></div><div class="ad-banner mt-4">📢 Calendar Advertisement</div>
     </section>
 
-    <section id="addPage" class="hidden">
-      <div class="card">
-        <label>عنوان التذكير</label>
-        <input id="titleInput" placeholder="مثال: شرب الدواء" />
+    <section id="screen-categories" class="screen p-5 pt-8"><h2 class="text-xl font-extrabold mb-4">Categories</h2><div class="grid grid-cols-2 gap-3" id="categories-grid"></div></section>
 
-        <label>ملاحظة</label>
-        <textarea id="noteInput" placeholder="كتب أي تفاصيل..."></textarea>
-
-        <div class="row">
-          <div>
-            <label>التاريخ</label>
-            <input id="dateInput" type="date" />
-          </div>
-          <div>
-            <label>الوقت</label>
-            <input id="timeInput" type="time" />
-          </div>
-        </div>
-
-        <label>نوع التذكير</label>
-        <select id="typeInput">
-          <option value="عام">عام</option>
-          <option value="دواء">دواء</option>
-          <option value="عمل">عمل</option>
-          <option value="موعد">موعد</option>
-          <option value="مهم">مهم</option>
-        </select>
-
-        <button onclick="addTask()">➕ إضافة التذكير</button>
-      </div>
+    <section id="screen-stats" class="screen p-5 pt-8">
+      <h2 class="text-xl font-extrabold mb-5">Stats</h2>
+      <div class="grid grid-cols-2 gap-3 mb-4"><div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-3xl p-4 card-shadow text-center"><p class="text-3xl font-extrabold" style="color:var(--green)" id="stat-completed">0</p><p class="text-xs mt-1 text-slate-500">Completed</p></div><div class="bg-gradient-to-br from-red-50 to-orange-50 rounded-3xl p-4 card-shadow text-center"><p class="text-3xl font-extrabold" style="color:var(--red)" id="stat-missed">0</p><p class="text-xs mt-1 text-slate-500">Missed</p></div><div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-3xl p-4 card-shadow text-center"><p class="text-3xl font-extrabold" style="color:var(--primary)" id="stat-streak">0</p><p class="text-xs mt-1 text-slate-500">Streak</p></div><div class="bg-gradient-to-br from-sky-50 to-blue-50 rounded-3xl p-4 card-shadow text-center"><p class="text-3xl font-extrabold" style="color:var(--sky)" id="stat-total">0</p><p class="text-xs mt-1 text-slate-500">Reminders</p></div></div>
+      <div class="bg-white rounded-3xl p-4 card-shadow"><p class="text-sm font-extrabold mb-3" style="color:var(--primary)">📊 By Category</p><div id="cat-breakdown" class="space-y-2"></div></div>
     </section>
 
-    <section id="settingsPage" class="hidden">
-      <div class="card">
-        <h3 style="margin-top:0">⚙️ الإعدادات</h3>
-        <button class="secondary" onclick="requestPermission()">تفعيل الإشعارات</button>
-        <br><br>
-        <button class="danger" onclick="clearAll()">مسح جميع التذكيرات</button>
-      </div>
-
-      <div class="card">
-        <h3 style="margin-top:0">ℹ️ ملاحظة مهمة</h3>
-        <p style="color:#64748b;line-height:1.7;margin-bottom:0">
-          هذا ملف HTML للتجربة. باش التذكير يرن حتى منين التطبيق مسدود،
-          خاص التطبيق يتحول لمشروع Android حقيقي باستعمال AlarmManager أو WorkManager.
-        </p>
-      </div>
+    <section id="screen-settings" class="screen p-5 pt-8">
+      <h2 class="text-xl font-extrabold mb-5">Settings</h2>
+      <div class="bg-white rounded-3xl p-5 mb-4 card-shadow flex items-center gap-4"><div class="w-14 h-14 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-xl font-extrabold text-white" id="avatar-circle">F</div><div class="flex-1"><input type="text" id="username-input" class="bg-transparent border-none text-lg font-extrabold w-full p-0" style="color:var(--primary)" value="Friend" onchange="updateUsername()"><p class="text-xs mt-1 text-slate-400">Free member</p></div></div>
+      <div class="bg-white rounded-3xl p-4 card-shadow space-y-4 mb-4"><div class="flex items-center justify-between"><span class="text-sm font-medium">Vibration</span><div class="toggle-track on" onclick="this.classList.toggle('on')"><div class="toggle-thumb"></div></div></div><div class="flex items-center justify-between"><span class="text-sm font-medium">Voice reminders</span><div class="toggle-track" onclick="this.classList.toggle('on')"><div class="toggle-thumb"></div></div></div><div class="flex items-center justify-between"><label class="text-sm font-medium" for="lang-select">Language</label><select id="lang-select" class="text-sm py-1 px-2 w-auto"><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option></select></div></div>
+      <button onclick="togglePremium()" class="w-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-3xl p-5 text-left card-shadow"><div class="flex items-center gap-3"><span class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/20 text-white">PRO</span><div class="flex-1"><p class="font-extrabold text-white">Upgrade Premium</p><p class="text-xs text-white/75">Remove ads and unlock more sounds</p></div><i data-lucide="chevron-right" class="w-5 h-5 text-white/70"></i></div></button>
+      <p class="text-center text-xs mt-6 text-slate-300">TimeMate AI v3.1 — Fixed</p>
     </section>
+
+    <div id="premium-overlay" class="fixed inset-0 z-50 hidden" style="background:rgba(0,0,0,.45)"><div class="flex items-end justify-center h-full p-5"><div class="bg-white rounded-[2rem] p-6 max-w-sm w-full text-center card-shadow"><div class="w-24 h-24 mx-auto mb-4 rounded-3xl bg-gradient-to-br from-indigo-400 to-pink-400 flex items-center justify-center text-4xl">⭐</div><h3 class="text-2xl font-extrabold mb-2">Go Premium</h3><p class="text-sm mb-5 text-slate-500">Unlock pro reminders, sounds and no ads.</p><button onclick="togglePremium()" class="btn-primary w-full py-3 text-base mb-2">Start Premium</button><button onclick="togglePremium()" class="text-sm mt-2 text-slate-400">Maybe later</button></div></div></div>
+
+    <nav class="fixed bottom-0 left-0 right-0 bg-white/95 border-t border-gray-100 z-40" style="backdrop-filter:blur(20px);padding-bottom:env(safe-area-inset-bottom)"><div class="flex justify-around py-2">
+      <button class="tab-btn tab-active flex flex-col items-center px-1 py-1 text-[11px] text-slate-400" data-screen="home" onclick="showScreen('home')"><i data-lucide="home" class="w-5 h-5 mb-.5"></i>Home<div class="tab-dot"></div></button>
+      <button class="tab-btn flex flex-col items-center px-1 py-1 text-[11px] text-slate-400" data-screen="reminders" onclick="showScreen('reminders')"><i data-lucide="bell" class="w-5 h-5 mb-.5"></i>Reminders<div class="tab-dot"></div></button>
+      <button class="tab-btn flex flex-col items-center px-1 py-1 text-[11px] text-slate-400" data-screen="calendar" onclick="showScreen('calendar')"><i data-lucide="calendar" class="w-5 h-5 mb-.5"></i>Calendar<div class="tab-dot"></div></button>
+      <button class="tab-btn flex flex-col items-center px-1 py-1 text-[11px] text-slate-400" data-screen="categories" onclick="showScreen('categories')"><i data-lucide="grid-3x3" class="w-5 h-5 mb-.5"></i>Cats<div class="tab-dot"></div></button>
+      <button class="tab-btn flex flex-col items-center px-1 py-1 text-[11px] text-slate-400" data-screen="stats" onclick="showScreen('stats')"><i data-lucide="bar-chart-3" class="w-5 h-5 mb-.5"></i>Stats<div class="tab-dot"></div></button>
+      <button class="tab-btn flex flex-col items-center px-1 py-1 text-[11px] text-slate-400" data-screen="settings" onclick="showScreen('settings')"><i data-lucide="settings" class="w-5 h-5 mb-.5"></i>Settings<div class="tab-dot"></div></button>
+    </div></nav>
   </div>
 
   <script>
-    let tasks = JSON.parse(localStorage.getItem("timemate_tasks")) || [];
-
-    function saveTasks(){
-      localStorage.setItem("timemate_tasks", JSON.stringify(tasks));
-    }
-
-    function showPage(page, btn){
-      document.getElementById("homePage").classList.add("hidden");
-      document.getElementById("addPage").classList.add("hidden");
-      document.getElementById("settingsPage").classList.add("hidden");
-      document.getElementById(page + "Page").classList.remove("hidden");
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-      btn.classList.add("active");
-      renderTasks();
-    }
-
-    function addTask(){
-      const title = document.getElementById("titleInput").value.trim();
-      const note = document.getElementById("noteInput").value.trim();
-      const date = document.getElementById("dateInput").value;
-      const time = document.getElementById("timeInput").value;
-      const type = document.getElementById("typeInput").value;
-
-      if(!title || !date || !time){
-        alert("عمر العنوان والتاريخ والوقت");
-        return;
-      }
-
-      const task = { id: Date.now(), title, note, date, time, type, done:false };
-      tasks.push(task);
-      saveTasks();
-
-      document.getElementById("titleInput").value = "";
-      document.getElementById("noteInput").value = "";
-      document.getElementById("dateInput").value = "";
-      document.getElementById("timeInput").value = "";
-
-      alert("تمت إضافة التذكير ✅");
-      renderTasks();
-    }
-
-    function renderTasks(){
-      const list = document.getElementById("tasksList");
-      const total = document.getElementById("totalTasks");
-      const today = document.getElementById("todayTasks");
-
-      total.textContent = tasks.length;
-      const todayDate = new Date().toISOString().slice(0,10);
-      today.textContent = tasks.filter(t => t.date === todayDate).length;
-
-      if(tasks.length === 0){
-        list.innerHTML = `<div class="empty">ماكاين حتى تذكير دابا</div>`;
-        return;
-      }
-
-      tasks.sort((a,b) => (a.date + a.time).localeCompare(b.date + b.time));
-      list.innerHTML = tasks.map(task => `
-        <div class="task">
-          <div class="dot">${getIcon(task.type)}</div>
-          <div class="task-content">
-            <div class="task-title">${escapeHtml(task.title)}</div>
-            <div class="task-note">${escapeHtml(task.note || "بدون ملاحظة")}</div>
-            <div class="task-time">🕒 ${task.date} - ${task.time} | ${task.type}</div>
-            <div class="actions">
-              <button class="small-btn secondary" onclick="markDone(${task.id})">تم</button>
-              <button class="small-btn danger" onclick="deleteTask(${task.id})">حذف</button>
-            </div>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function getIcon(type){
-      if(type === "دواء") return "💊";
-      if(type === "عمل") return "💼";
-      if(type === "موعد") return "📅";
-      if(type === "مهم") return "⚠️";
-      return "⏰";
-    }
-
-    function deleteTask(id){
-      tasks = tasks.filter(t => t.id !== id);
-      saveTasks();
-      renderTasks();
-    }
-
-    function markDone(id){
-      alert("مزيان ✅ التذكير تسجل كمكتمل");
-      deleteTask(id);
-    }
-
-    function clearAll(){
-      if(confirm("واش متأكد بغيتي تمسح كلشي؟")){
-        tasks = [];
-        saveTasks();
-        renderTasks();
-      }
-    }
-
-    function requestPermission(){
-      if("Notification" in window){
-        Notification.requestPermission().then(permission => {
-          if(permission === "granted"){
-            alert("تم تفعيل الإشعارات ✅");
-          } else {
-            alert("خاصك تسمح بالإشعارات من إعدادات المتصفح");
-          }
-        });
-      } else {
-        alert("المتصفح لا يدعم الإشعارات");
-      }
-    }
-
-    function checkReminders(){
-      const now = new Date();
-      const currentDate = now.toISOString().slice(0,10);
-      const currentTime = now.toTimeString().slice(0,5);
-
-      tasks.forEach(task => {
-        if(task.date === currentDate && task.time === currentTime && !task.notified){
-          task.notified = true;
-          saveTasks();
-          playSound();
-
-          if("Notification" in window && Notification.permission === "granted"){
-            new Notification("TimeMate AI", {
-              body: task.title + " - " + (task.note || "")
-            });
-          }
-
-          alert("⏰ تذكير: " + task.title);
-        }
-      });
-    }
-
-    function playSound(){
-      try{
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const oscillator = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        oscillator.connect(gain);
-        gain.connect(audioCtx.destination);
-        oscillator.frequency.value = 880;
-        oscillator.type = "sine";
-        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-        oscillator.start();
-        setTimeout(() => oscillator.stop(), 800);
-      }catch(e){}
-    }
-
-    function escapeHtml(text){
-      return String(text)
-        .replaceAll("&","&amp;")
-        .replaceAll("<","&lt;")
-        .replaceAll(">","&gt;")
-        .replaceAll('"',"&quot;")
-        .replaceAll("'","&#039;");
-    }
-
-    if("serviceWorker" in navigator){
-      navigator.serviceWorker.register("sw.js").catch(()=>{});
-    }
-
-    setInterval(checkReminders, 30000);
-    renderTasks();
+    const CATS={work:{icon:'💼',color:'#6366f1',bg:'#ede9fe',name:'Work'},medicine:{icon:'💊',color:'#ec4899',bg:'#fce7f3',name:'Medicine'},bills:{icon:'💰',color:'#f59e0b',bg:'#fff7ed',name:'Bills'},school:{icon:'📚',color:'#38bdf8',bg:'#e0f2fe',name:'School'},prayer:{icon:'🕌',color:'#10b981',bg:'#d1fae5',name:'Prayer'},birthday:{icon:'🎂',color:'#f472b6',bg:'#fce7f3',name:'Birthday'},business:{icon:'🤝',color:'#8b5cf6',bg:'#ede9fe',name:'Business'},habits:{icon:'⭐',color:'#f97316',bg:'#ffedd5',name:'Habits'},custom:{icon:'📌',color:'#64748b',bg:'#f1f5f9',name:'Custom'}};
+    let reminders=[];let selectedDate=new Date();let calDate=new Date();
+    const $=id=>document.getElementById(id);
+    const todayStr=()=>new Date().toISOString().slice(0,10);
+    function save(){localStorage.setItem('timemate_reminders',JSON.stringify(reminders));}
+    function load(){try{reminders=JSON.parse(localStorage.getItem('timemate_reminders')||'[]');}catch(e){reminders=[]}const name=localStorage.getItem('timemate_name')||'Friend';$('username-input').value=name;updateNameUI(name,false)}
+    function init(){load();setTimeout(()=>{$('splash').classList.add('hide');$('app').style.display='block';setTimeout(()=>$('splash').style.display='none',450)},650);$('r-date').value=todayStr();renderAll();iconRefresh();}
+    function iconRefresh(){if(window.lucide){lucide.createIcons();}}
+    function renderAll(){renderCats();renderReminders();renderHome();renderCalendar();renderStats();iconRefresh();}
+    function showScreen(screen){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$('screen-'+screen).classList.add('active');document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('tab-active',b.dataset.screen===screen));if(screen==='calendar')renderCalendar();if(screen==='stats')renderStats();iconRefresh();}
+    function renderCats(){const home=$('home-cats'),grid=$('categories-grid');home.innerHTML='';grid.innerHTML='';Object.entries(CATS).forEach(([key,c])=>{const count=reminders.filter(r=>r.cat===key&&!r.done).length;home.innerHTML+=`<div onclick="showCat('${key}')" class="bg-white rounded-2xl p-3 text-center card-shadow"><div class="cat-icon mx-auto mb-2" style="background:${c.bg};color:${c.color}">${c.icon}</div><p class="text-xs font-bold">${c.name}</p></div>`;grid.innerHTML+=`<div onclick="showCat('${key}')" class="bg-white rounded-3xl p-4 card-shadow"><div class="cat-icon mb-3" style="background:${c.bg};color:${c.color}">${c.icon}</div><p class="font-extrabold">${c.name}</p><p class="text-xs text-slate-400 mt-1">${count} active reminder${count!==1?'s':''}</p></div>`;});}
+    function showCat(key){showScreen('reminders');$('search-input').value=CATS[key].name;renderReminders();}
+    function openAddForm(){const now=new Date();$('r-date').value=todayStr();$('r-time').value=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');$('add-form-overlay').classList.remove('hidden');$('r-title').focus();}
+    function closeAddForm(){$('add-form-overlay').classList.add('hidden');$('reminder-form').reset();$('r-date').value=todayStr();}
+    function handleAddReminder(e){e.preventDefault();const r={id:Date.now().toString(),title:$('r-title').value.trim(),date:$('r-date').value,time:$('r-time').value,cat:$('r-cat').value,priority:$('r-priority').value,repeat:$('r-repeat').value,done:false,createdAt:new Date().toISOString()};if(!r.title)return;reminders.push(r);save();closeAddForm();renderAll();showScreen('reminders');}
+    function toggleDone(id){const r=reminders.find(x=>x.id===id);if(r){r.done=!r.done;save();renderAll();}}
+    function deleteReminder(id){reminders=reminders.filter(r=>r.id!==id);save();renderAll();}
+    function renderReminders(){const q=($('search-input')?.value||'').toLowerCase().trim();let list=[...reminders].filter(r=>!q||r.title.toLowerCase().includes(q)||CATS[r.cat].name.toLowerCase().includes(q));list.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));$('reminder-list').innerHTML='';$('no-reminders').style.display=list.length?'none':'block';list.forEach(r=>{const c=CATS[r.cat]||CATS.custom;$('reminder-list').innerHTML+=`<div class="bg-white rounded-3xl p-4 card-shadow priority-${r.priority} ${r.done?'opacity-60':''}"><div class="flex items-start gap-3"><button onclick="toggleDone('${r.id}')" class="mt-1 w-6 h-6 rounded-full border-2 flex items-center justify-center" style="border-color:${r.done?'#34d399':'#cbd5e1'};background:${r.done?'#34d399':'transparent'}">${r.done?'✓':''}</button><div class="flex-1"><p class="font-extrabold ${r.done?'line-through':''}">${escapeHtml(r.title)}</p><p class="text-xs text-slate-400 mt-1">${c.icon} ${c.name} · ${formatDate(r.date)} at ${r.time}</p><p class="text-[11px] text-slate-400 mt-1">Priority: ${r.priority} · Repeat: ${r.repeat}</p></div><button onclick="deleteReminder('${r.id}')" class="text-slate-300 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div>`;});iconRefresh();}
+    function renderHome(){const active=reminders.filter(r=>!r.done).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));const next=active.find(r=>new Date(r.date+'T'+r.time)>=new Date())||active[0];if(next){$('next-reminder-title').textContent=next.title;$('next-reminder-meta').textContent=`${formatDate(next.date)} at ${next.time} · ${CATS[next.cat].name}`;}else{$('next-reminder-title').textContent='No reminders';$('next-reminder-meta').textContent='Add your first reminder';}const done=reminders.filter(r=>r.done).length;$('home-completed').textContent=done;$('home-streak').textContent=done?Math.min(7,done):0;}
+    function changeMonth(n){calDate.setMonth(calDate.getMonth()+n);renderCalendar();}
+    function renderCalendar(){const y=calDate.getFullYear(),m=calDate.getMonth();$('cal-month-label').textContent=calDate.toLocaleDateString('en-US',{month:'long',year:'numeric'});const first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();const grid=$('cal-grid');grid.innerHTML='';for(let i=0;i<first;i++)grid.innerHTML+='<div></div>';for(let d=1;d<=last;d++){const date=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const has=reminders.some(r=>r.date===date);const today=date===todayStr();const sel=date===selectedDate.toISOString().slice(0,10);grid.innerHTML+=`<button onclick="selectCalDate('${date}')" class="cal-day ${has?'has-reminder':''} ${today?'today':''} ${sel?'selected':''}">${d}</button>`;}renderDayReminders();}
+    function selectCalDate(date){selectedDate=new Date(date+'T00:00:00');renderCalendar();}
+    function renderDayReminders(){const date=selectedDate.toISOString().slice(0,10);const day=reminders.filter(r=>r.date===date).sort((a,b)=>a.time.localeCompare(b.time));const box=$('cal-day-reminders');box.innerHTML=`<p class="text-sm font-extrabold mb-2">${formatDate(date)}</p>`;if(!day.length){box.innerHTML+='<p class="text-sm text-slate-400 bg-white rounded-2xl p-4 card-shadow">No reminders for this day.</p>';return;}day.forEach(r=>{const c=CATS[r.cat];box.innerHTML+=`<div class="bg-white rounded-2xl p-3 card-shadow flex items-center gap-3"><span class="text-xl">${c.icon}</span><div class="flex-1"><p class="font-bold text-sm">${escapeHtml(r.title)}</p><p class="text-xs text-slate-400">${r.time} · ${c.name}</p></div></div>`;});}
+    function renderStats(){const done=reminders.filter(r=>r.done).length;const now=new Date();const missed=reminders.filter(r=>!r.done&&new Date(r.date+'T'+r.time)<now).length;$('stat-completed').textContent=done;$('stat-missed').textContent=missed;$('stat-streak').textContent=done?Math.min(7,done):0;$('stat-total').textContent=reminders.length;const box=$('cat-breakdown');box.innerHTML='';Object.entries(CATS).forEach(([key,c])=>{const count=reminders.filter(r=>r.cat===key).length;if(count){box.innerHTML+=`<div class="flex items-center gap-2"><span>${c.icon}</span><span class="text-sm flex-1">${c.name}</span><span class="text-sm font-extrabold" style="color:${c.color}">${count}</span></div>`;}});if(!box.innerHTML)box.innerHTML='<p class="text-sm text-slate-400">No data yet.</p>';}
+    function updateUsername(){const name=$('username-input').value.trim()||'Friend';localStorage.setItem('timemate_name',name);updateNameUI(name,true)}
+    function updateNameUI(name,saveIt){$('home-username').textContent=name;$('avatar-circle').textContent=(name[0]||'F').toUpperCase();if(saveIt)localStorage.setItem('timemate_name',name)}
+    function togglePremium(){$('premium-overlay').classList.toggle('hidden');}
+    function watchRewardedAd(){alert('Demo rewarded ad: premium sound unlocked!');}
+    function formatDate(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}catch(e){return d}}
+    function escapeHtml(s){return String(s).replace(/[&<>'"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[m]));}
+    document.addEventListener('DOMContentLoaded',init);
   </script>
 </body>
 </html>
